@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${FARM_TEST_DB_URL:jdbc:postgresql://localhost:5432/farm_tracker_test}
+    username: ${FARM_TEST_DB_USER:farm_tracker}
+    password: ${FARM_TEST_DB_PASSWORD:farm_tracker}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: test-only-signing-key-for-farm-tracker-integration-tests
+    expiration-ms: 3600000
+  cors:
+    allowed-origin: http://localhost:5173

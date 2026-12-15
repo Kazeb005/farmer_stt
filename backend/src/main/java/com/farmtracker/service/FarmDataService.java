@@ -97,7 +97,17 @@ public class FarmDataService {
 
     public Crop updateCrop(Long id, CropRequest request, String username) {
         var crop = ownedCrop(id, username);
+        var harvest = harvests.findByCropIdAndCropFieldOwnerUsername(id, username);
+        if (harvest.isPresent() && request.plantingDate() != null
+                && harvest.get().getHarvestDate().isBefore(request.plantingDate())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Planting date cannot be later than the recorded harvest date");
+        }
         applyCrop(request, crop);
+        // A crop with a recorded harvest stays HARVESTED so the dashboard counts remain consistent.
+        if (harvest.isPresent()) {
+            crop.setStatus(CropStatus.HARVESTED);
+        }
         return crops.save(crop);
     }
 

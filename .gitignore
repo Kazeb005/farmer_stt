@@ -6,3 +6,4 @@ frontend/.env
 *.log
 .idea/
 .vscode/*.log
+frontend/e2e-results/

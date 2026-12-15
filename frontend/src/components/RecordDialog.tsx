@@ -1,5 +1,5 @@
 import type * as React from "react";
-import { Check, X } from "lucide-react";
+import { Activity, Check, X } from "lucide-react";
 import type { Crop, Field } from "../api";
 import type { RecordForm } from "../types";
 import { SelectField, TextField } from "./shared";
@@ -8,6 +8,7 @@ export function RecordDialog({
   form,
   fields,
   crops,
+  error,
   onChange,
   onClose,
   onSubmit,
@@ -15,6 +16,7 @@ export function RecordDialog({
   form: RecordForm;
   fields: Field[];
   crops: Crop[];
+  error?: string;
   onChange: (values: Record<string, string>) => void;
   onClose: () => void;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
@@ -58,6 +60,12 @@ export function RecordDialog({
           </button>
         </header>
         <form onSubmit={onSubmit} className="record-form">
+          {error && (
+            <div className="alert-banner dialog-alert" role="alert">
+              <Activity size={17} />
+              <span>{error}</span>
+            </div>
+          )}
           {entity === "field" && (
             <>
               <TextField
