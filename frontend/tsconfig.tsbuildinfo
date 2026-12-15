@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/vite-env.d.ts"],"version":"5.7.3"}
+{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/services.ts","./src/types.ts","./src/vite-env.d.ts","./src/components/AuthScreen.tsx","./src/components/CropsView.tsx","./src/components/DashboardView.tsx","./src/components/ExpensesView.tsx","./src/components/FieldsView.tsx","./src/components/HarvestsView.tsx","./src/components/LivestockView.tsx","./src/components/RecordDialog.tsx","./src/components/shared.tsx","./src/components/views.tsx"],"version":"5.7.3"}

@@ -1,4 +1,27 @@
+import axios, { AxiosError } from 'axios'
+
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080/api'
+
+export const api = axios.create({
+  baseURL: API_URL,
+  headers: { 'Content-Type': 'application/json' },
+})
+
+api.interceptors.response.use(
+  response => response,
+  (issue: AxiosError<{ message?: unknown; detail?: unknown; error?: unknown }>) => {
+    const body = issue.response?.data
+    const rawMessage = body?.message ?? body?.detail ?? body?.error
+    const message = typeof rawMessage === 'string'
+      ? rawMessage
+      : Array.isArray(rawMessage)
+        ? rawMessage.map(String).join(', ')
+        : issue.response
+          ? `Request failed (${issue.response.status})`
+          : issue.message || 'The server could not be reached'
+    return Promise.reject(new Error(message))
+  },
+)
 
 export type CropStatus = 'PLANTED' | 'GROWING' | 'HARVESTED'
 export type YieldUnit = 'KG' | 'TONS' | 'BAGS'
@@ -75,54 +98,12 @@ export interface Session {
   email: string
 }
 
-let token = localStorage.getItem('farm-token')
-
 export function setToken(value: string | null) {
-  token = value
   if (value) localStorage.setItem('farm-token', value)
   else localStorage.removeItem('farm-token')
+  if (value) api.defaults.headers.common.Authorization = `Bearer ${value}`
+  else delete api.defaults.headers.common.Authorization
 }
 
-export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const response = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers: {
-      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers,
-    },
-  })
-
-  const responseText = await response.text()
-  let body: unknown = null
-  let validJson = true
-  if (responseText) {
-    try {
-      body = JSON.parse(responseText)
-    } catch {
-      validJson = false
-    }
-  }
-
-  if (!response.ok) {
-    const errorBody = body && typeof body === 'object' ? body as Record<string, unknown> : null
-    const rawMessage = errorBody?.message ?? errorBody?.detail ?? errorBody?.error
-    const message = typeof rawMessage === 'string'
-      ? rawMessage
-      : Array.isArray(rawMessage)
-        ? rawMessage.map(String).join(', ')
-        : `Request failed (${response.status})`
-    throw new Error(message)
-  }
-  if (!responseText || response.status === 204 || response.status === 205) return undefined as T
-  if (!validJson) throw new Error('The server returned a response that is not valid JSON')
-  return body as T
-}
-
-export function jsonBody(value: unknown): Pick<RequestInit, 'method' | 'body'> {
-  return { method: 'POST', body: JSON.stringify(value) }
-}
-
-export function putBody(value: unknown): Pick<RequestInit, 'method' | 'body'> {
-  return { method: 'PUT', body: JSON.stringify(value) }
-}
+const storedToken = localStorage.getItem('farm-token')
+if (storedToken) api.defaults.headers.common.Authorization = `Bearer ${storedToken}`
