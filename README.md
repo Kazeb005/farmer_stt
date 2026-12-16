@@ -1,4 +1,4 @@
-# Fieldnote Farm Tracker
+# Farm Tracker (Farm Management Tracker)
 
 A local-first farm management application built with Spring Boot, React, and PostgreSQL. It tracks fields, crops, harvests, crop expenses, livestock, and farm-wide summary figures. The backend scopes every record to the authenticated account.
 

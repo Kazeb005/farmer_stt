@@ -55,7 +55,7 @@ export function AuthScreen({
           <span className="brand-mark">
             <Leaf size={19} />
           </span>
-          fieldnote<span className="brand-period">.</span>
+          Farm Tracker
         </div>
         <div className="auth-story-copy">
           <span className="welcome-kicker">
@@ -86,7 +86,7 @@ export function AuthScreen({
             <b />
           </span>
         </div>
-        <div className="auth-footnote">FIELDNOTE / KEEP GROWING</div>
+        <div className="auth-footnote">FARM TRACKER / KEEP GROWING</div>
       </section>
       <section className="auth-form-side">
         <div className="auth-form-wrap">
@@ -94,7 +94,7 @@ export function AuthScreen({
             <span className="brand-mark">
               <Leaf size={18} />
             </span>
-            fieldnote<span className="brand-period">.</span>
+            Farm Tracker
           </div>
           <span className="eyebrow">YOUR FARM WORKSPACE</span>
           <h2>
@@ -207,7 +207,7 @@ export function AuthScreen({
           </div>
         </div>
         <div className="auth-copyright">
-          © {new Date().getFullYear()} Fieldnote <span>·</span> Farm management
+          © {new Date().getFullYear()} Farm Tracker <span>·</span> Farm management
           tracker
         </div>
       </section>

@@ -7,13 +7,6 @@ export const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 })
 
-/** Carries the HTTP status so callers can react to it (e.g. sign out on 401) without parsing text. */
-export class ApiError extends Error {
-  constructor(message: string, readonly status?: number) {
-    super(message)
-  }
-}
-
 api.interceptors.response.use(
   response => response,
   (issue: AxiosError<{ message?: unknown; detail?: unknown; error?: unknown }>) => {
@@ -26,7 +19,7 @@ api.interceptors.response.use(
         : issue.response
           ? `Request failed (${issue.response.status})`
           : issue.message || 'The server could not be reached'
-    return Promise.reject(new ApiError(message, issue.response?.status))
+    return Promise.reject(new Error(message))
   },
 )
 

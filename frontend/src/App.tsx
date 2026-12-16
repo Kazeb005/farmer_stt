@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Activity, ArrowRight, BarChart3, Beef, CalendarDays, ChevronDown, CircleHelp, ClipboardList, MapPin as FieldIcon, Leaf, LogOut, Menu, Plus, Search, Sprout, Tractor, Wheat, X } from "lucide-react";
 import type { Crop, Dashboard, ExpenseList, Field, Harvest, Livestock, Session } from "./api";
-import { ApiError, setToken } from "./api";
+import { setToken } from "./api";
 import { createExpense, createHarvest, deleteCrop, deleteField, deleteLivestock, getCropExpenses, getCropHarvest, getCrops, getDashboard, getFields, getLivestock, saveCrop, saveField, saveLivestock } from "./services";
 import { AuthScreen } from "./components/AuthScreen";
 import { CropsView, DashboardView, ExpensesView, FieldsView, HarvestsView, LivestockView } from "./components/views";
@@ -114,11 +114,14 @@ function App() {
         ),
       );
     } catch (issue) {
-      if (issue instanceof ApiError && issue.status === 401) signOut();
-      else
-        setError(
-          issue instanceof Error ? issue.message : "Could not load farm data",
-        );
+      const message =
+        issue instanceof Error ? issue.message : "Could not load farm data";
+      if (
+        message.includes("401") ||
+        message.toLowerCase().includes("unauthorized")
+      )
+        signOut();
+      else setError(message);
     } finally {
       setLoading(false);
     }
@@ -257,7 +260,7 @@ function App() {
             <Leaf size={19} />
           </span>
           <span>
-            fieldnote<span className="brand-period">.</span>
+            Farm Tracker
           </span>
         </div>
         <div className="farm-switcher">
@@ -526,7 +529,10 @@ function App() {
           crops={crops}
           error={error}
           onChange={(values) => setForm({ ...form, values })}
-          onClose={() => setForm(null)}
+          onClose={() => {
+            setForm(null);
+            setError("");
+          }}
           onSubmit={saveForm}
         />
       )}

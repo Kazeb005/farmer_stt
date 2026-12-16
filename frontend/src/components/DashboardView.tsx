@@ -61,7 +61,7 @@ export function DashboardView({
           </div>
         </div>
         <div className="welcome-index">
-          FIELDNOTE / 01
+          FARM TRACKER / 01
           <br />
           <span>GROWING TOGETHER</span>
         </div>
